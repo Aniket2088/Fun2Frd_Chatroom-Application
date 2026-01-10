@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In to Fun2Frds - Connect with Friends</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FF6B8B;
+      --secondary: #FFD166;
+      --accent: #118AB2;
+      --dark: #073B4C;
+      --light: #F9F7F3;
+      --success: #06D6A0;
+      --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      --gradient-reverse: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Header Styles */
+    .dashboard-header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    .logo::before {
+      content: "💬";
+      font-size: 24px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-20px);}
+      60% {transform: translateY(-10px);}
+    }
+
+    /* Main Content Styles */
+    .signin-hero {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* Left Side - Branding & Features */
+    .brand-section {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .brand-tagline {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .feature-text h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .feature-text p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-top: 30px;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: """;
+      font-size: 60px;
+      color: var(--primary);
+      opacity: 0.2;
+      position: absolute;
+      top: 10px;
+      left: 15px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 15px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .author-info h4 {
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .author-info p {
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Right Side - Sign In Form */
+    .form-section {
+      width: 45%;
+      min-width: 450px;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-container {
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-header h1 {
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .form-header p {
+      color: #666;
+      font-size: 16px;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+    }
+
+    .password-container {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      font-size: 18px;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+    }
+
+    .remember-me input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .forgot-password {
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .forgot-password:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Button Styles */
+    .btn-signin {
+      width: 100%;
+      padding: 16px;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-signin:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      animation: pulse 1s infinite;
+    }
+
+    .btn-signin:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Social Login */
+    .social-divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: #999;
+    }
+
+    .social-divider::before,
+    .social-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #eee;
+    }
+
+    .social-divider span {
+      padding: 0 15px;
+      font-size: 14px;
+    }
+
+    .social-login {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .social-btn {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 2px solid #eee;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 20px;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .google-btn:hover {
+      border-color: #DB4437;
+      color: #DB4437;
+    }
+
+    .facebook-btn:hover {
+      border-color: #4267B2;
+      color: #4267B2;
+    }
+
+    .twitter-btn:hover {
+      border-color: #1DA1F2;
+      color: #1DA1F2;
+    }
+
+    /* Sign Up Link */
+    .signup-link {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 15px;
+      color: #666;
+    }
+
+    .signup-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .signup-link a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Alert Styles */
+    .alert {
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      animation: slideIn 0.5s ease-out;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .alert-success {
+      background-color: rgba(6, 214, 160, 0.2);
+      color: #055a45;
+      border: 1px solid rgba(6, 214, 160, 0.3);
+    }
+
+    .alert-error {
+      background-color: rgba(248, 215, 218, 0.3);
+      color: #721c24;
+      border: 1px solid rgba(245, 198, 203, 0.3);
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      position: absolute;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    .float-1 {
+      top: 20%;
+      left: 5%;
+      font-size: 40px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .float-2 {
+      top: 60%;
+      left: 8%;
+      font-size: 30px;
+      animation: float 7s ease-in-out infinite 1s;
+    }
+
+    .float-3 {
+      bottom: 20%;
+      right: 48%;
+      font-size: 35px;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .signin-hero {
+        flex-direction: column;
+      }
+      
+      .brand-section, .form-section {
+        width: 100%;
+        min-width: auto;
+      }
+      
+      .form-section {
+        box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .brand-tagline {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .brand-tagline {
+        font-size: 2rem;
+      }
+      
+      .brand-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .floating-element {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .dashboard-header {
+        padding: 10px 15px;
+      }
+      
+      .brand-section, .form-section {
+        padding: 25px 20px;
+      }
+      
+      .form-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .remember-forgot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="logo">Fun2Frds</div>
+    <div class="user-menu">
+      <span>New to Fun2Frds?</span>
+      <a href="/signup" class="sign-out-btn">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Floating decorative elements -->
+  <div class="floating-element float-1">💬</div>
+  <div class="floating-element float-2">👥</div>
+  <div class="floating-element float-3">🎨</div>
+
+  <!-- Main Content -->
+  <div class="signin-hero">
+    <!-- Left Side - Branding & Features -->
+    <div class="brand-section">
+      <div class="brand-content">
+        <h1 class="brand-tagline">Connect, Chat, and Share with Friends</h1>
+        <p class="brand-subtitle">Join millions of users worldwide who use Fun2Frds to stay connected</p>
+        
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">
+              <h3>Secure & Private</h3>
+              <p>End-to-end encryption keeps your conversations safe</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">🚀</div>
+            <div class="feature-text">
+              <h3>Lightning Fast</h3>
+              <p>Real-time messaging with no delays or interruptions</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">🎨</div>
+            <div class="feature-text">
+              <h3>Custom Themes</h3>
+              <p>Personalize your chat experience with custom themes</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <div class="feature-icon">💾</div>
+            <div class="feature-text">
+              <h3>Unlimited Storage</h3>
+              <p>Never lose your memories with unlimited media storage</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial">
+          <p class="testimonial-text">"Fun2Frds has completely transformed how our team communicates. The intuitive interface and powerful features make collaboration effortless!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SJ</div>
+            <div class="author-info">
+              <h4>Sarah Johnson</h4>
+              <p>Marketing Director at TechCorp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Side - Sign In Form -->
+    <div class="form-section">
+      <div class="form-container">
+        <div class="form-header">
+          <h1>Welcome Back!</h1>
+          <p>Sign in to continue your conversation</p>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <form id="signin-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-container">
+              <input type="password" id="password" name="password" required placeholder="Enter your password">
+              <button type="button" class="toggle-password" id="toggle-password">👁️</button>
+            </div>
+          </div>
+
+          <div class="remember-forgot">
+            <label class="remember-me">
+              <input type="checkbox" id="remember" name="remember">
+              Remember me
+            </label>
+            <a href="/forgot-password" class="forgot-password">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-signin" id="signin-btn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="social-divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-login">
+          <button class="social-btn google-btn" type="button" title="Sign in with Google">
+            <i class="fab fa-google"></i>
+          </button>
+          <button class="social-btn facebook-btn" type="button" title="Sign in with Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </button>
+          <button class="social-btn twitter-btn" type="button" title="Sign in with Twitter">
+            <i class="fab fa-twitter"></i>
+          </button>
+        </div>
+
+        <div class="signup-link">
+          Don't have an account? <a href="/signup">Join Fun2Frds</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const signinForm = document.getElementById('signin-form');
+      const signinBtn = document.getElementById('signin-btn');
+      const alertContainer = document.getElementById('alert-container');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password');
+      
+      // Toggle password visibility
+      togglePasswordBtn.addEventListener('click', function() {
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          togglePasswordBtn.textContent = '🔒';
+        } else {
+          passwordInput.type = 'password';
+          togglePasswordBtn.textContent = '👁️';
+        }
+      });
+      
+      // Form submission
+      signinForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        // Show loading
+        signinBtn.disabled = true;
+        signinBtn.textContent = 'Signing in...';
+        
+        try {
+          const response = await fetch('/api/v1/users/sign_in', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              email: formData.get('email'),
+              password: formData.get('password'),
+              remember: formData.get('remember') === 'on'
+            })
+          });
+          
+          const data = await response.json();
+          
+          if (response.ok) {
+            alertContainer.innerHTML = `
+              <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                Signed in successfully! Redirecting...
+              </div>
+            `;
+            
+            // Store the token (if using JWT)
+            if (data.token) {
+              localStorage.setItem('authToken', data.token);
+            }
+            
+            // Store remember me preference
+            if (formData.get('remember') === 'on') {
+              localStorage.setItem('rememberMe', 'true');
+            }
+            
+            // Redirect to dashboard after successful login
+            setTimeout(() => {
+              window.location.href = '/dashboard';
+            }, 1500);
+          } else {
+            alertContainer.innerHTML = `
+              <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                ${data.message || 'Invalid email or password'}
+              </div>
+            `;
+          }
+          
+        } catch (error) {
+          alertContainer.innerHTML = `
+            <div class="alert alert-error">
+              <i class="fas fa-exclamation-triangle"></i>
+              Network error. Please check your connection and try again.
+            </div>
+          `;
+        } finally {
+          signinBtn.disabled = false;
+          signinBtn.textContent = 'Sign In';
+        }
+      });
+      
+      // Check if remember me was previously set
+      if (localStorage.getItem('rememberMe') === 'true') {
+        document.getElementById('remember').checked = true;
+      }
+      
+      // Auto-hide alerts after 5 seconds
+      setInterval(() => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+          alert.style.opacity = '0';
+          setTimeout(() => alert.remove(), 300);
+        });
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

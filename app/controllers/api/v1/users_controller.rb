@@ -29,6 +29,23 @@ module Api
         }, status: :unprocessable_entity
       end
     end
+    def sign_up
+      user = User.new(user_params)
+
+      if user.save
+        render json: {
+          status: 'success',
+          message: 'User signed up successfully',
+          user: user
+        }, status: :created
+      else
+        render json: {
+          status: 'error',
+          message: 'Signup failed',
+          errors: user.errors.full_messages
+        }, status: :unprocessable_entity
+      end
+    end
 
     private
 
